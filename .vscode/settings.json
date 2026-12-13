@@ -1,0 +1,18 @@
+{
+  // Kernel coding style: tabs, 8 wide
+  "[c]": {
+    "editor.insertSpaces": false,
+    "editor.tabSize": 8,
+    "editor.detectIndentation": false,
+    "editor.rulers": [100]
+  },
+  "[makefile]": { "editor.insertSpaces": false },
+  "files.associations": { "*.h": "c", "Kbuild": "makefile" },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true,
+
+  // Keep the copied kernel headers out of search and the file list
+  "search.exclude": { ".pi-headers/**": true },
+  "files.watcherExclude": { "**/.pi-headers/**": true },
+  "files.exclude": { "**/*.o": true, "**/*.ko": true, "**/*.mod*": true, "**/.*.cmd": true }
+}

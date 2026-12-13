@@ -1,0 +1,97 @@
+{
+  // Cmd+Shift+B = "Pi: build all". Other tasks: Cmd+Shift+P → "Tasks: Run Task".
+  // "current module" = the folder of the file open in the editor (e.g. hello/).
+  "version": "2.0.0",
+  "options": { "cwd": "${workspaceFolder}" },
+  "presentation": { "reveal": "always", "panel": "shared", "clear": true },
+  "tasks": [
+    {
+      "label": "Pi: build all",
+      "type": "shell",
+      "command": "scripts/pi.sh build",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": {
+        "owner": "pi-gcc",
+        "source": "gcc (Pi)",
+        "fileLocation": ["autoDetect", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d+):\\s+(warning|error|fatal error|note):\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        }
+      }
+    },
+    {
+      "label": "Pi: build current module",
+      "type": "shell",
+      "command": "scripts/pi.sh build ${relativeFileDirname}",
+      "group": "build",
+      "problemMatcher": {
+        "owner": "pi-gcc",
+        "source": "gcc (Pi)",
+        "fileLocation": ["autoDetect", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d+):\\s+(warning|error|fatal error|note):\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        }
+      }
+    },
+    {
+      "label": "Pi: reload current module (build + rmmod + insmod)",
+      "type": "shell",
+      "command": "scripts/pi.sh reload ${relativeFileDirname}",
+      "problemMatcher": {
+        "owner": "pi-gcc",
+        "source": "gcc (Pi)",
+        "fileLocation": ["autoDetect", "${workspaceFolder}"],
+        "pattern": {
+          "regexp": "^(.*?):(\\d+):(\\d+):\\s+(warning|error|fatal error|note):\\s+(.*)$",
+          "file": 1, "line": 2, "column": 3, "severity": 4, "message": 5
+        }
+      }
+    },
+    {
+      "label": "Pi: load current module",
+      "type": "shell",
+      "command": "scripts/pi.sh load ${relativeFileDirname}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: unload current module",
+      "type": "shell",
+      "command": "scripts/pi.sh unload ${relativeFileDirname}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: modinfo current module",
+      "type": "shell",
+      "command": "scripts/pi.sh info ${relativeFileDirname}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: kernel log (follow)",
+      "type": "shell",
+      "command": "scripts/pi.sh log",
+      "isBackground": true,
+      "presentation": { "panel": "dedicated", "clear": false },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: sync only",
+      "type": "shell",
+      "command": "scripts/pi.sh sync",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: clean",
+      "type": "shell",
+      "command": "scripts/pi.sh clean",
+      "problemMatcher": []
+    },
+    {
+      "label": "Pi: fetch kernel headers (code completion)",
+      "type": "shell",
+      "command": "scripts/fetch-headers.sh",
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  // Code completion for kernel code, using the Pi's headers in .pi-headers/
+  // (copy them with the task "Pi: fetch kernel headers"). Mirrors the include
+  // order and defines kbuild uses for an ARMv6 (Pi 1) out-of-tree module.
+  "env": {
+    "common": "${workspaceFolder}/.pi-headers/common",
+    "v6": "${workspaceFolder}/.pi-headers/v6"
+  },
+  "configurations": [
+    {
+      "name": "Pi kernel module (ARMv6)",
+      "compilerPath": "",
+      "intelliSenseMode": "linux-gcc-arm",
+      "cStandard": "gnu11",
+      "includePath": [
+        "${common}/arch/arm/include",
+        "${v6}/arch/arm/include/generated",
+        "${common}/include",
+        "${v6}/include",
+        "${common}/arch/arm/include/uapi",
+        "${v6}/arch/arm/include/generated/uapi",
+        "${common}/include/uapi",
+        "${v6}/include/generated/uapi"
+      ],
+      "forcedInclude": [
+        "${common}/include/linux/compiler-version.h",
+        "${common}/include/linux/kconfig.h",
+        "${common}/include/linux/compiler_types.h"
+      ],
+      "defines": [
+        "__KERNEL__",
+        "MODULE",
+        "__LINUX_ARM_ARCH__=6",
+        "KBUILD_MODNAME=\"module\"",
+        "KBUILD_BASENAME=\"module\""
+      ],
+      "browse": { "path": ["${workspaceFolder}"], "limitSymbolsToIncludedHeaders": true }
+    }
+  ],
+  "version": 4
+}
